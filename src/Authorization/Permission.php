@@ -24,6 +24,7 @@ class Permission extends BasePermission
 	 * @param (callable(IIdentity|null, Resource|string|null, Role|string|null): bool)|null $assertion
 	 * @return static
 	 * @phpcsSuppress SlevomatCodingStandard.TypeHints.ParameterTypeHint.MissingAnyTypeHint
+	 * @phpstan-ignore method.childParameterType (Firewall assertions receive identity, resource, and role.)
 	 */
 	public function allow($roles = self::ALL, $resources = self::ALL, $privileges = self::ALL, ?callable $assertion = null): static
 	{
@@ -43,6 +44,7 @@ class Permission extends BasePermission
 	 * @param (callable(IIdentity|null, Resource|string|null, Role|string|null): bool)|null $assertion
 	 * @return static
 	 * @phpcsSuppress SlevomatCodingStandard.TypeHints.ParameterTypeHint.MissingAnyTypeHint
+	 * @phpstan-ignore method.childParameterType (Firewall assertions receive identity, resource, and role.)
 	 */
 	public function deny($roles = self::ALL, $resources = self::ALL, $privileges = self::ALL, ?callable $assertion = null): static
 	{
