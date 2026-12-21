@@ -4,6 +4,8 @@ namespace Contributte\Firewall\Authorization;
 
 use Nette\Security\IIdentity;
 use Nette\Security\Permission as BasePermission;
+use Nette\Security\Resource;
+use Nette\Security\Role;
 
 class Permission extends BasePermission
 {
@@ -19,6 +21,7 @@ class Permission extends BasePermission
 	 * Allows one or more Roles access to [certain $privileges upon] the specified Resource(s).
 	 * If $assertion is provided, then it must return TRUE in order for rule to apply.
 	 *
+	 * @param (callable(IIdentity|null, Resource|string|null, Role|string|null): bool)|null $assertion
 	 * @return static
 	 * @phpcsSuppress SlevomatCodingStandard.TypeHints.ParameterTypeHint.MissingAnyTypeHint
 	 */
@@ -37,6 +40,7 @@ class Permission extends BasePermission
 	 * Denies one or more Roles access to [certain $privileges upon] the specified Resource(s).
 	 * If $assertion is provided, then it must return TRUE in order for rule to apply.
 	 *
+	 * @param (callable(IIdentity|null, Resource|string|null, Role|string|null): bool)|null $assertion
 	 * @return static
 	 * @phpcsSuppress SlevomatCodingStandard.TypeHints.ParameterTypeHint.MissingAnyTypeHint
 	 */
